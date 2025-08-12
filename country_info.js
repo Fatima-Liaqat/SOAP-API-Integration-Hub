@@ -6,18 +6,21 @@ async function getCountryInfo()
     const resultDiv = document.getElementById('result');
     let rawCountryName = countryNameInput.value.trim();
 
+    // --- Input Validation ---
     if (!rawCountryName) 
     {
         resultDiv.innerHTML = "<p>Please Enter Country Name</p>";
         return;
     }
 
+    // --- Data Preparation ---
     const countryName = rawCountryName.charAt(0).toUpperCase() + rawCountryName.slice(1).toLowerCase();
     resultDiv.innerHTML = `<p>Searching for "${countryName}"...</p>`;
 
-
+    // --- API Configuration ---
+    
     const apiURL = "https://proxy.cors.sh/http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso";
-    const apiKey = 'temp_787de2ca4e4883830584ca929a2f3fe3';
+    const apiKey = 'temp_787de2ca4e4883830584ca929a2f3fe3'; 
     const parser = new DOMParser();
 
     // --- API Call and Error Handling ---
@@ -101,18 +104,10 @@ async function getCountryInfo()
             const language = container.querySelector('m\\:tLanguage m\\:sName, tLanguage sName')?.textContent;
             const continentCode = container.getElementsByTagName('m:sContinentCode')[0]?.textContent || container.getElementsByTagName('sContinentCode')[0]?.textContent;
             const phoneCode = container.getElementsByTagName('m:sPhoneCode')[0]?.textContent || container.getElementsByTagName('sPhoneCode')[0]?.textContent;
-            let finalFlagUrl;
-            const originalFlagUrl = container.getElementsByTagName('m:sCountryFlag')[0]?.textContent || container.getElementsByTagName('sCountryFlag')[0]?.textContent;
             
-            if (window.location.protocol === 'https:') 
-            {
-                const cleanUrl = originalFlagUrl.replace('http://', '');
-                finalFlagUrl = `https://proxy.cors.sh/${cleanUrl}`;
-            }
-            else 
-            {
-                finalFlagUrl = originalFlagUrl;
-            }
+            const originalFlagUrl = container.getElementsByTagName('m:sCountryFlag')[0]?.textContent || container.getElementsByTagName('sCountryFlag')[0]?.textContent;
+            const cleanUrl = originalFlagUrl.replace('http://', '');
+            const finalFlagUrl = `https://images.weserv.nl/?url=${cleanUrl}`;
 
             resultDiv.innerHTML = `
             <img src="${finalFlagUrl}" alt="Flag of ${countryName}">
