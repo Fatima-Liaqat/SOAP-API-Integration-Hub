@@ -6,18 +6,16 @@ async function getCountryInfo()
     const resultDiv = document.getElementById('result');
     let rawCountryName = countryNameInput.value.trim();
 
-    // --- Input Validation ---
     if (!rawCountryName) 
     {
         resultDiv.innerHTML = "<p>Please Enter Country Name</p>";
         return;
     }
 
-    // --- Data Preparation ---
     const countryName = rawCountryName.charAt(0).toUpperCase() + rawCountryName.slice(1).toLowerCase();
     resultDiv.innerHTML = `<p>Searching for "${countryName}"...</p>`;
 
-    // --- API Configuration ---
+
     const apiURL = "https://proxy.cors.sh/http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso";
     const apiKey = 'temp_787de2ca4e4883830584ca929a2f3fe3';
     const parser = new DOMParser();
@@ -100,13 +98,24 @@ async function getCountryInfo()
         {
             const capital = container.getElementsByTagName('m:sCapitalCity')[0]?.textContent || container.getElementsByTagName('sCapitalCity')[0]?.textContent;
             const currency = container.getElementsByTagName('m:sCurrencyISOCode')[0]?.textContent || container.getElementsByTagName('sCurrencyISOCode')[0]?.textContent;
-            const flag = container.getElementsByTagName('m:sCountryFlag')[0]?.textContent || container.getElementsByTagName('sCountryFlag')[0]?.textContent;
             const language = container.querySelector('m\\:tLanguage m\\:sName, tLanguage sName')?.textContent;
             const continentCode = container.getElementsByTagName('m:sContinentCode')[0]?.textContent || container.getElementsByTagName('sContinentCode')[0]?.textContent;
             const phoneCode = container.getElementsByTagName('m:sPhoneCode')[0]?.textContent || container.getElementsByTagName('sPhoneCode')[0]?.textContent;
+            let finalFlagUrl;
+            const originalFlagUrl = container.getElementsByTagName('m:sCountryFlag')[0]?.textContent || container.getElementsByTagName('sCountryFlag')[0]?.textContent;
+            
+            if (window.location.protocol === 'https:') 
+            {
+                const cleanUrl = originalFlagUrl.replace('http://', '');
+                finalFlagUrl = `https://proxy.cors.sh/${cleanUrl}`;
+            }
+            else 
+            {
+                finalFlagUrl = originalFlagUrl;
+            }
 
             resultDiv.innerHTML = `
-            <img src="${flag}" alt="Flag of ${countryName}">
+            <img src="${finalFlagUrl}" alt="Flag of ${countryName}">
             <h3>${countryName}</h3>
             <div id="result_info">
                 <p><strong>Capital:</strong> ${capital}</p>
