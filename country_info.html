@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Info Finder</title>
+    <link rel = "stylesheet" href = "country_info.css">
+</head>
+<body> 
+    <section class="container">
+        <h1>Explore Country</h1>
+        <p>Search for a country by name</p>
+        <form id="country-search-form">
+            <input type = "text" id = "countryName" placeholder="e.g., Pakistan, Japan...">
+            <button type="button" onclick="getCountryInfo()">Search</button>
+        </form>
+        
+        <div class = "info" id = "result"></div>
+    </section>
+
+</body>
+<script src = "country_info.js"></script>
+</html>

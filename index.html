@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAP API Integration Hub</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel ="stylesheet" href = "style.css">
+</head>
+<body>
+    <header>
+        <div class="hub-conatiner">
+            <h1>SOAP API Integration Hub</h1>
+            <p>Explore and interact with various SOAP API services</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="hub-conatiner">
+            <ul>
+                <li><a href="#"  class="active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('calculator')">Calculator</a></li>
+                <li><a href="#" onclick="showSection('country-info')">Country Info</a></li>
+                <li><a href="#" onclick="showSection('weather')">Weather Conversion</a></li>
+                <li><a href="#" onclick="showSection('number-conversion')">Number Conversion</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="hub-conatiner">
+        <!-- Home Section -->
+        <section id="home-section">
+            <h2>Welcome to SOAP API Integration Hub</h2>
+            <p>This platform provides access to various SOAP API services. Select a service from the navigation menu or browse the available options below.</p>
+            
+            <div class="app-container">
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h2>Calculator API</h2>
+                    </div>
+                    <div class="app-card-body">
+                        <p class="app-description">Perform basic arithmetic operations using the SOAP Calculator API. Supports addition, subtraction, multiplication, and division.</p>
+                        <a href="#" class="app-link" onclick="showSection('calculator')">Open Calculator</a>
+                    </div>
+                </div>
+                
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h2>Country Info Service</h2>
+                    </div>
+                    <div class="app-card-body">
+                        <p class="app-description">Get detailed information about countries including capital, currency, flag, and more using the Country Info SOAP API.</p>
+                        <a href="#" class="app-link" onclick="showSection('country-info')">Open Country Info</a>
+                    </div>
+                </div>
+                
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h2>Temperature Conversion</h2>
+                    </div>
+                    <div class="app-card-body">
+                        <p class="app-description">Convert temperatures between Celsius and Fahrenheit using the Temperature Conversion SOAP API.</p>
+                        <a href="#" class="app-link" onclick="showSection('weather')">Open Weather Conversion</a>
+                    </div>
+                </div>
+                
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h2>Number Conversion</h2>
+                    </div>
+                    <div class="app-card-body">
+                        <p class="app-description">Convert numbers to words or currency format using the Number Conversion SOAP API.</p>
+                        <a href="#" class="app-link" onclick="showSection('number-conversion')">Open Number Conversion</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Calculator Section -->
+        <section id="calculator-section" class="hidden">
+            <iframe src="calculator.html" frameborder="0" style="width: 100%; height: 600px; border-radius: 8px;"></iframe>
+        </section>
+        
+        <!-- Country Info Section -->
+        <section id="country-info-section" class="hidden">
+            <iframe src="country_info.html" frameborder="0" style="width: 100%; height: 700px; border-radius: 8px;"></iframe>
+        </section>
+        
+        <!-- Weather Conversion Section -->
+        <section id="weather-section" class="hidden">
+            <iframe src="weather.html" frameborder="0" style="width: 100%; height: 600px; border-radius: 8px;"></iframe>
+        </section>
+        
+        <!-- Number Conversion Section -->
+        <section id="number-conversion-section" class="hidden">
+            <iframe src="number_conversion.html" frameborder="0" style="width: 100%; height: 500px; border-radius: 8px;"></iframe>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="hub-conatiner">
+            <p>&copy; 2025 SOAP API Integration Hub. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function showSection(sectionId) 
+        {
+            // Hide all sections
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('calculator-section').classList.add('hidden');
+            document.getElementById('country-info-section').classList.add('hidden');
+            document.getElementById('weather-section').classList.add('hidden');
+            document.getElementById('number-conversion-section').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => 
+            {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

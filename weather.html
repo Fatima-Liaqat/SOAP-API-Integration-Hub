@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel = "stylesheet" href = "weather.css">
+</head>
+<body>
+    <div class = "weather_container">
+        <h3>Weather Conversions</h3>
+        <input type = "number" id = "temprature" placeholder = "Enter Temperature">
+        <div class = "temprature_buttons">
+            <button class = "fahrenheit" onclick = "ToFahrenheit()">To Fahrenheit</button>
+            <button class = "celsius" onclick = "ToCelsius()">To Celsius</button>
+        </div>
+        <div id = "temprature_result" style = 'display: none;'></div>
+    </div>
+    <script src = "weather.js"></script>
+</body>
+</html>

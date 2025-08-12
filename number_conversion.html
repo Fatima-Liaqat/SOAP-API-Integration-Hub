@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Conversion</title>
+    <link rel = "stylesheet" href = "number_conversion.css">
+</head>
+<body>
+    <div class = "conversion_container">
+        <h3>Number Conversion System</h3>
+        <input type = "number" id = "number_input" placeholder = "Enter any number e.g. 1000....">
+        <div class = "conversion_buttons">
+            <button class = "to_words" onclick = "NumberToWords()">To Words</button>
+            <button class = "to_currency" onclick = "NumberToDollars()">To Currency</button>
+        </div>
+        <div id = "conversion_result" style = "display: none;"></div>
+    </div>
+    <script src = "number_conversion.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>SOAP Calculator</title>
+    <link rel = "stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class = "calculator_container">
+        <div class = "display_container">
+            <div id = "display" class = "display_box">0</div>
+            <div id = "loading" class = "loader" style = "display: none;"></div>
+        </div>
+
+        <div class = "buttons_grid">
+            <button class = "btn" data-value = "7">7</button>
+            <button class = "btn" data-value = "8">8</button>
+            <button class = "btn" data-value = "9">9</button>
+            <button class = "btn operator" data-op = "Divide">/</button>
+
+            <button class = "btn" data-value = "4">4</button>
+            <button class = "btn" data-value = "5">5</button>
+            <button class = "btn" data-value = "6">6</button>
+            <button class = "btn operator" data-op = "Multiply">*</button>
+
+            <button class = "btn" data-value = "1">1</button>
+            <button class = "btn" data-value = "2">2</button>
+            <button class = "btn" data-value = "3">3</button>
+            <button class = "btn  operator" data-op = "Subtract">-</button>
+
+            <button class = "btn zero-btn"  data-value = "0">0</button>
+            <button id = "btn-clear" class = "btn clear">C</button>
+            <button class = "btn operator" data-op = "Add">+</button>
+
+            <button id = "btnEquals" class = "btn equals">=</button>
+        </div>
+          <p id = "error-message"></p>
+    </div>
+
+   
+
+    <script src="calculator.js"></script>
+</body>
+</html>
